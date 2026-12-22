@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe4ed">
+<title>Untuk Sayangku ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow: hidden;
+    display: grid; place-items: center; padding: 22px;
+    font-family: "Trebuchet MS", system-ui, sans-serif;
+    color: #8d3152;
+    background: radial-gradient(circle at top left, #fff7fa, transparent 42%),
+                linear-gradient(135deg, #ffdce8, #ffc2d8 55%, #ffe8ef);
+  }
+  .card {
+    position: relative; z-index: 2; width: min(100%, 440px);
+    padding: 38px 26px; text-align: center;
+    background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.9);
+    border-radius: 28px; box-shadow: 0 18px 55px rgba(164,64,103,.18);
+    backdrop-filter: blur(10px); animation: pop .8s ease both;
+  }
+  @keyframes pop { from {opacity:0; transform:translateY(18px) scale(.97)} to {opacity:1; transform:none} }
+  .emoji { font-size: 54px; margin-bottom: 10px; }
+  h1 { margin: 0 0 16px; font-size: clamp(27px, 7vw, 36px); color: #d64d7d; }
+  .message { font-size: 19px; line-height: 1.8; margin: 0 auto 22px; }
+  .message strong { color: #c83e70; }
+  button {
+    border: 0; border-radius: 999px; padding: 14px 24px; margin: 6px;
+    font-size: 16px; font-weight: 700; cursor: pointer; transition: transform .2s, box-shadow .2s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(192,66,112,.2); }
+  .yes { color: white; background: linear-gradient(135deg,#ed6d9b,#d9477b); }
+  .hug { color: #c83e70; background: #ffe5ee; }
+  #reply { min-height: 56px; margin-top: 18px; font-size: 17px; line-height: 1.6; font-weight: 700; }
+  .small { margin-top: 18px; font-size: 12px; color: #b56b87; }
+  .heart {
+    position: fixed; z-index: 1; bottom: -40px; pointer-events: none;
+    animation: floatUp linear forwards; opacity: .75;
+  }
+  @keyframes floatUp { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="emoji">🥺💗</div>
+  <h1>Untuk Sayangkuuu</h1>
+  <p class="message">
+    Sayangku cintakuuu aww adee awww<br>
+    abang sayang adeee 💕<br>
+    <strong>maaff yaa syngkuuu</strong>
+  </p>
+  <p>yg 1kg nya sbr dlu yaa, nnt kalo ud kerjaaa dpt uang
+pasti ku beliin yg 10kg pun smpe mabokk km</p>
+  <div>
+    <button class="yes" onclick="forgive()">Iya,dimaafin 💗</button>
+    <button class="hug" onclick="hug()">peluk 🫂</button>
+  </div>
+  <div id="reply" aria-live="polite"></div>
+  <div class="small">lopyu syngkuuuu ❤️</div>
+</main>
+<script>
+  const reply = document.getElementById('reply');
+  function forgive() {
+    reply.textContent = 'Yeayyy maaacihh sayanggg! bang sayang adeee 😚💞';
+    burst();
+  }
+  function hug() {
+    reply.textContent = 'Peluk erattt dari abanggg 🫂💗 Jangan sedih lagi yaa, sayang.';
+    burst();
+  }
+  function heart() {
+    const el = document.createElement('span');
+    el.className = 'heart';
+    el.textContent = ['💗','💕','💖','❤️','🌸'][Math.floor(Math.random()*5)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (18 + Math.random()*22) + 'px';
+    el.style.animationDuration = (4 + Math.random()*4) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 8500);
+  }
+  function burst() { for(let i=0;i<18;i++) setTimeout(heart, i*65); }
+  setInterval(heart, 850);
+</script>
+</body>
+</html>
